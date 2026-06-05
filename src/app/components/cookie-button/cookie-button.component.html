@@ -1,0 +1,29 @@
+<div class="clicker-area">
+  <div class="stats">
+    <div class="cookies-count">{{ game.cookies() | formatNum }} galletas</div>
+    <div class="cps">{{ game.cookiesPerSecond() | formatNum:2 }} por segundo</div>
+  </div>
+
+  <div class="cookie-wrapper">
+    @for (float of floats; track float.id) {
+      <span class="float-number" [style.left.px]="float.x" [style.top.px]="float.y">
+        +{{ float.value | formatNum }}
+      </span>
+    }
+
+    <button
+      class="cookie-btn"
+      [class.pressing]="pressing"
+      (click)="onClick($event)"
+      (mousedown)="onMouseDown()"
+      (mouseup)="onMouseUp()"
+      (mouseleave)="onMouseUp()"
+    >
+      🍪
+    </button>
+  </div>
+
+  <div class="click-info">
+    <span>{{ game.clickPower() | formatNum }} por click</span>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="panel">
+  <h2 class="panel-title">Edificios</h2>
+
+  <div class="buildings-list">
+    @for (def of game.BUILDING_DEFS; track trackByDef($index, def)) {
+      <button
+        class="building-row"
+        [class.affordable]="canAfford(def.id)"
+        [class.owned]="getCount(def.id) > 0"
+        (click)="game.buyBuilding(def.id)"
+        [disabled]="!canAfford(def.id)"
+      >
+        <span class="b-icon">{{ def.icon }}</span>
+
+        <div class="b-info">
+          <div class="b-name">{{ def.name }}</div>
+          <div class="b-desc">{{ def.description }}</div>
+          <div class="b-cost">🍪 {{ game.buildingCost(def.id) | formatNum }}</div>
+        </div>
+
+        <div class="b-count" [class.has-count]="getCount(def.id) > 0">
+          {{ getCount(def.id) }}
+        </div>
+      </button>
+    }
+  </div>
+</div>

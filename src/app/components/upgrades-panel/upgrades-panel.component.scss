@@ -1,0 +1,106 @@
+.panel {
+  padding: 12px;
+  height: 100%;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar { width: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: #444; border-radius: 2px; }
+}
+
+.purchased-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  background: #161622;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.purchased-icon {
+  font-size: 20px;
+  cursor: default;
+  filter: saturate(0.7) brightness(0.8);
+  title: attr(title);
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #707088;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.upgrades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.upgrade-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4e;
+  border-radius: 10px;
+  color: #ccd6f6;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  text-align: left;
+  opacity: 0.5;
+
+  &.affordable {
+    opacity: 1;
+    border-color: #4a4a8e;
+
+    &:hover {
+      background: #22223e;
+      border-color: #6a6ace;
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.u-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.u-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.u-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.u-desc {
+  font-size: 11px;
+  color: #6070a0;
+  margin-top: 2px;
+}
+
+.u-cost {
+  font-size: 12px;
+  color: #f5e642;
+  margin-top: 3px;
+}
+
+.hint {
+  color: #505068;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 40px;
+  line-height: 1.6;
+}

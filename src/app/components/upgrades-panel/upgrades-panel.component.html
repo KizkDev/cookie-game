@@ -1,0 +1,32 @@
+<div class="panel">
+  @if (purchased.length > 0) {
+    <div class="purchased-row">
+      @for (upg of purchased; track trackById($index, upg)) {
+        <span class="purchased-icon" [title]="upg.name">{{ upg.icon }}</span>
+      }
+    </div>
+  }
+
+  @if (game.unlockedUpgrades().length > 0) {
+    <h2 class="panel-title">Mejoras disponibles</h2>
+    <div class="upgrades-list">
+      @for (upg of game.unlockedUpgrades(); track trackById($index, upg)) {
+        <button
+          class="upgrade-card"
+          [class.affordable]="canAfford(upg)"
+          (click)="game.buyUpgrade(upg.id)"
+          [disabled]="!canAfford(upg)"
+        >
+          <span class="u-icon">{{ upg.icon }}</span>
+          <div class="u-info">
+            <div class="u-name">{{ upg.name }}</div>
+            <div class="u-desc">{{ upg.description }}</div>
+            <div class="u-cost">🍪 {{ upg.cost | formatNum }}</div>
+          </div>
+        </button>
+      }
+    </div>
+  } @else if (purchased.length === 0) {
+    <p class="hint">¡Haz click en la galleta para empezar!</p>
+  }
+</div>
